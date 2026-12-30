@@ -1,8 +1,6 @@
 ﻿namespace Adv1
 {
-
     #region Helper types
-    // Q2: generic class
     public class Container<T>
     {
         private List<T> items = new List<T>();
@@ -21,8 +19,6 @@
             return items[index];
         }
     }
-
-    // Q3: multiple type parameters
     public class Pair<TKey, TValue>
     {
         public TKey Key { get; set; }
@@ -34,8 +30,6 @@
             Value = value;
         }
     }
-
-    // Q6: generic interface
     public interface IRepository<T>
     {
         void Add(T item);
@@ -72,8 +66,6 @@
 
         public bool Remove(Book item) { return books.Remove(item); }
     }
-
-    // Q10/Q11/Q12 helper types
     public interface IShape
     {
         double Area();
@@ -93,8 +85,6 @@
         public double Side { get; set; } = 2;
         public double Area() { return Side * Side; }
     }
-
-    // Q14: SafeList returns default when the index is invalid
     public class SafeList<T>
     {
         private List<T> items = new List<T>();
@@ -113,8 +103,6 @@
             }
         }
     }
-
-    // Q15: covariance (out): T is only returned
     public interface IProducer<out T>
     {
         T Produce();
@@ -129,8 +117,6 @@
     {
         public Dog Produce() { return new Dog(); }
     }
-
-    // Q16: contravariance (in): T is only taken as input
     public interface IConsumer<in T>
     {
         void Consume(T item);
@@ -140,32 +126,23 @@
     {
         public void Consume(Animal item) { Console.WriteLine("Consumed: " + item.Name); }
     }
-
-    // Q18: static members in generic types: one copy PER closed type
     public class Counter<T>
     {
         public static int Count = 0;
         public Counter() { Count++; }
     }
-
-    // Q19: inheriting from a generic class
     public class Box<T>
     {
         public T? Value { get; set; }
     }
 
-    // 1) closed type
     public class IntBox : Box<int>
     {
     }
-
-    // 2) open type (child stays generic)
     public class NamedBox<T> : Box<T>
     {
         public string Name { get; set; } = "";
     }
-
-    // Q20: Cache with expiration
     public class Cache<TKey, TValue> where TKey : notnull
     {
         private class CacheItem
@@ -186,8 +163,6 @@
         {
             items[key] = new CacheItem(value, DateTime.Now.Add(lifetime));
         }
-
-        // Returns default when the key is missing or expired
         public TValue? Get(TKey key)
         {
             if (!items.TryGetValue(key, out CacheItem? cacheItem))
@@ -208,8 +183,6 @@
         {
             return items.Remove(key);
         }
-
-        // False when the key is missing or the item expired
         public bool Contains(TKey key)
         {
             if (!items.TryGetValue(key, out CacheItem? cacheItem))
@@ -227,6 +200,8 @@
         }
     }
     #endregion
+
+
     internal class Program
     {
         static void Main(string[] args)
